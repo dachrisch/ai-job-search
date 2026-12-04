@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.25](https://github.com/dachrisch/ai-job-search/compare/v0.12.24...v0.12.25) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** update redis docker tag to v8.12.1 ([#262](https://github.com/dachrisch/ai-job-search/issues/262)) ([4ea7bd0](https://github.com/dachrisch/ai-job-search/commit/4ea7bd021e5238a4e1ed852b67ec80937ab07d10))
+
 ## [0.12.24](https://github.com/dachrisch/ai-job-search/compare/v0.12.23...v0.12.24) (2026-11-30)
 
 
