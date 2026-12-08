@@ -306,7 +306,8 @@ setup_env_vars() {
     export LOG_LEVEL="info"
 
     # OPENCODE_API_KEY is owned by the sibling servyy-container infra repo
-    # (ansible/plays/vars/secrets.yml -> opencode.api_key, git-crypt locked).
+    # (Vaultwarden `dr-secrets` -> opencode.api_key, rendered into
+    # ansible/plays/vars/secrets.yml by `scripts/vwsecret refresh`).
     # Read it from there automatically so dev matches production; fall back
     # to an exported env var, and fail loudly if neither is available.
     if [ -z "$OPENCODE_API_KEY" ]; then
@@ -328,7 +329,7 @@ except Exception:
         export OPENCODE_API_KEY
         log_success "OPENCODE_API_KEY loaded from servyy-container secrets"
     else
-        log_warn "OPENCODE_API_KEY not found (export it or unlock servyy-container's git-crypt)"
+        log_warn "OPENCODE_API_KEY not found (export it or run scripts/vwsecret refresh in servyy-container)"
         log_warn "Opencode-backed discovery will fail at runtime"
     fi
 
