@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.12.25](https://github.com/dachrisch/ai-job-search/compare/v0.12.24...v0.12.25) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#264](https://github.com/dachrisch/ai-job-search/issues/264)) ([9cf0119](https://github.com/dachrisch/ai-job-search/commit/9cf011926a7e66cd9584d0da9484a3dc763930f4))
+* **deps:** update dependency mongodb-memory-server to v11.5.0 ([#266](https://github.com/dachrisch/ai-job-search/issues/266)) ([154bf98](https://github.com/dachrisch/ai-job-search/commit/154bf989e922b9908c6e6ad236ae332c763dca1c))
+* **deps:** update dependency mongodb-memory-server to v12 ([#267](https://github.com/dachrisch/ai-job-search/issues/267)) ([5760788](https://github.com/dachrisch/ai-job-search/commit/5760788dae74dc06810b3b509c3ffc3a3250aeae))
+* **deps:** update redis docker tag to v8.12.1 ([#262](https://github.com/dachrisch/ai-job-search/issues/262)) ([4ea7bd0](https://github.com/dachrisch/ai-job-search/commit/4ea7bd021e5238a4e1ed852b67ec80937ab07d10))
+* **deps:** update redis docker tag to v8.12.2 ([#265](https://github.com/dachrisch/ai-job-search/issues/265)) ([dd814e9](https://github.com/dachrisch/ai-job-search/commit/dd814e9d6139dfbb40df442fad749eaab3ba27f7))
+
 ## [0.12.24](https://github.com/dachrisch/ai-job-search/compare/v0.12.23...v0.12.24) (2026-11-30)
 
 
