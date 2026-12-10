@@ -405,7 +405,7 @@ async function main() {
 
     // 7. Write files
     const date = new Date().toISOString().split('T')[0];
-    const __dirname = new URL('.', import.meta.url).pathname.replace(/\/$/, '').replace(/^\//, '/');
+    const __dirname = new URL('.', import.meta.url).pathname.replace(/\/$/, '');
     const jsonPath = path.join(__dirname, '..', 'docs', 'measurements', `${date}-pm-munich.json`);
     const mdPath = path.join(__dirname, '..', 'docs', 'measurements', `${date}-pm-munich.md`);
 

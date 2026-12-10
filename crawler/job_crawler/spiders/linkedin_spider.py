@@ -16,7 +16,7 @@ import json
 import re
 import sys
 import os
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
 
 import scrapy
 
@@ -50,7 +50,8 @@ class LinkedInSpider(BaseJobSpider):
         if self.keywords and self.start_urls:
             enriched = []
             for url in self.start_urls:
-                if "linkedin.com" in url and "keywords" not in url:
+                host = urlparse(url).hostname or ''
+                if (host == 'linkedin.com' or host.endswith('.linkedin.com')) and "keywords" not in url:
                     kw_encoded = quote_plus(self.keywords)
                     url = f"https://www.linkedin.com/jobs/search?keywords={kw_encoded}"
                 enriched.append(url)

@@ -42,7 +42,7 @@ async function seed() {
       const userId = createdUsers[i]._id.toString()
       console.log(`\nAccount ${i + 1}:`)
       console.log(`  Email:    ${user.email}`)
-      console.log(`  Password: ${user.password}`)
+      console.log(`  Password: (defined in testUsers above)`)
       console.log(`  User ID:  ${userId}`)
     })
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n')
@@ -50,7 +50,7 @@ async function seed() {
     console.log('📝 Test API call:')
     console.log(`curl -X POST http://localhost:3000/api/auth/login \\`)
     console.log(`  -H "Content-Type: application/json" \\`)
-    console.log(`  -d '{"email":"${testUsers[0].email}","password":"${testUsers[0].password}"}'`)
+    console.log(`  -d '{"email":"${testUsers[0].email}","password":"<password>"}'`)
     console.log('')
 
     console.log('✨ Database seeded successfully!')

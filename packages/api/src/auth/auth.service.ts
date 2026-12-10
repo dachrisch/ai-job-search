@@ -16,6 +16,10 @@ const JWT_OPTIONS: jwt.SignOptions = {
 }
 
 export async function registerUser(email: string, password: string): Promise<AuthResponse> {
+  if (typeof email !== 'string') {
+    throw new Error('Email must be a string')
+  }
+
   const policy = validatePassword(password)
   if (!policy.valid) {
     throw new Error(policy.error || 'Password does not meet policy requirements')
@@ -34,6 +38,10 @@ export async function registerUser(email: string, password: string): Promise<Aut
 }
 
 export async function loginUser(email: string, password: string): Promise<AuthResponse> {
+  if (typeof email !== 'string') {
+    throw new Error('Email must be a string')
+  }
+
   const user = await UserModel.findOne({ email })
   if (!user) {
     throw new Error('Invalid credentials')
@@ -67,8 +75,12 @@ export async function getUser(userId: string) {
 }
 
 export async function updateProfile(userId: string, updates: { email?: string }) {
-  if (updates.email) {
-    const existing = await UserModel.findOne({ email: updates.email, _id: { $ne: userId } })
+  const email = updates.email
+  if (email) {
+    if (typeof email !== 'string') {
+      throw new Error('Email must be a string')
+    }
+    const existing = await UserModel.findOne({ email, _id: { $ne: userId } })
     if (existing) throw new Error('Email already in use')
   }
   const user = await UserModel.findByIdAndUpdate(userId, { $set: updates }, { new: true }).select('-passwordHash')
