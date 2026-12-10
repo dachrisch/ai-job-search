@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.26](https://github.com/dachrisch/ai-job-search/compare/v0.12.25...v0.12.26) (2026-12-10)
+
+
+### Bug Fixes
+
+* **security:** resolve open CodeQL alerts ([#268](https://github.com/dachrisch/ai-job-search/issues/268)) ([c57ecf3](https://github.com/dachrisch/ai-job-search/commit/c57ecf3f1f6648830497dfae7947e9a23e286a7c))
+
 ## [0.12.25](https://github.com/dachrisch/ai-job-search/compare/v0.12.24...v0.12.25) (2026-12-09)
 
 
