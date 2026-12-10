@@ -13,7 +13,7 @@ Salary information is more commonly present on Glassdoor than LinkedIn.
 
 import sys
 import os
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
 
 _crawler_root = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,7 +46,8 @@ class GlassdoorSpider(BaseJobSpider):
         if self.keywords and self.start_urls:
             enriched = []
             for url in self.start_urls:
-                if "glassdoor.com" in url and "keyword" not in url:
+                host = urlparse(url).hostname or ''
+                if (host == 'glassdoor.com' or host.endswith('.glassdoor.com')) and "keyword" not in url:
                     kw_encoded = quote_plus(self.keywords)
                     url = f"https://www.glassdoor.com/Job/jobs.htm?sc.keyword={kw_encoded}"
                 enriched.append(url)

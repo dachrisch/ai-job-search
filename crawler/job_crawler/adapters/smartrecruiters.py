@@ -23,7 +23,8 @@ class SmartRecruitersAdapter(CareerSiteAdapter):
     """Fetches jobs from SmartRecruiters' public postings API."""
 
     def can_handle(self, url: str) -> bool:
-        return 'careers.smartrecruiters.com' in url
+        host = urlparse(url).hostname or ''
+        return host == 'careers.smartrecruiters.com' or host.endswith('.careers.smartrecruiters.com')
 
     def fetch_page(
         self, url: str, keywords: str, auth_context: AuthContext, page_token: str | None

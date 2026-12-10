@@ -10,7 +10,7 @@ and CircuitBreaker handle at the CLI level.
 
 import sys
 import os
-from urllib.parse import quote_plus, urljoin
+from urllib.parse import quote_plus, urljoin, urlparse
 
 _crawler_root = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,7 +45,8 @@ class IndeedSpider(BaseJobSpider):
         if self.keywords and self.start_urls:
             enriched = []
             for url in self.start_urls:
-                if "indeed.com" in url and "?" not in url:
+                host = urlparse(url).hostname or ''
+                if (host == 'indeed.com' or host.endswith('.indeed.com')) and "?" not in url:
                     kw_encoded = quote_plus(self.keywords)
                     url = f"https://www.indeed.com/jobs?q={kw_encoded}"
                 enriched.append(url)

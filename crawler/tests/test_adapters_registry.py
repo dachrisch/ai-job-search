@@ -1,4 +1,5 @@
 import sys, os
+from urllib.parse import urlparse
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from job_crawler.adapters.base import CareerSiteAdapter
@@ -12,7 +13,8 @@ from job_crawler.adapters.smartrecruiters import SmartRecruitersAdapter
 
 class _WorkdayStub(CareerSiteAdapter):
     def can_handle(self, url):
-        return 'myworkdayjobs.com' in url
+        host = urlparse(url).hostname or ''
+        return host == 'myworkdayjobs.com' or host.endswith('.myworkdayjobs.com')
 
     def fetch_page(self, url, keywords, auth_context, page_token):
         return {}
@@ -23,7 +25,8 @@ class _WorkdayStub(CareerSiteAdapter):
 
 class _GreenhouseStub(CareerSiteAdapter):
     def can_handle(self, url):
-        return 'greenhouse.io' in url
+        host = urlparse(url).hostname or ''
+        return host == 'greenhouse.io' or host.endswith('.greenhouse.io')
 
     def fetch_page(self, url, keywords, auth_context, page_token):
         return {}

@@ -117,7 +117,7 @@ def scrape():
         )
     except Exception as exc:
         log.error("Crawl failed unexpectedly", extra={"error": str(exc)})
-        return jsonify({'error': str(exc)}), 500
+        return jsonify({'error': 'Crawl failed'}), 500
 
     # --- Response validation -----------------------------------------------
     validated: list[SiteResult] = []
@@ -209,7 +209,7 @@ def crawl_company():
 
     except Exception as exc:
         log.error("Company crawl failed", extra={"error": str(exc)})
-        return jsonify({'error': str(exc)}), 500
+        return jsonify({'error': 'Company crawl failed'}), 500
 
 
 if __name__ == '__main__':

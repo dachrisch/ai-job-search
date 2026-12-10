@@ -20,7 +20,11 @@ class PersonioAdapter(CareerSiteAdapter):
     """Fetches job listings from Personio's public XML feed."""
 
     def can_handle(self, url: str) -> bool:
-        return 'jobs.personio.de' in url or 'jobs.personio.com' in url
+        host = urlparse(url).hostname or ''
+        return (
+            host == 'jobs.personio.de' or host.endswith('.jobs.personio.de')
+            or host == 'jobs.personio.com' or host.endswith('.jobs.personio.com')
+        )
 
     def fetch_page(self, url: str, keywords: str, auth_context: AuthContext, page_token: str | None) -> RawPage:
         base = _base_url(url)
