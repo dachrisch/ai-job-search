@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.27](https://github.com/dachrisch/ai-job-search/compare/v0.12.26...v0.12.27) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#270](https://github.com/dachrisch/ai-job-search/issues/270)) ([5a86164](https://github.com/dachrisch/ai-job-search/commit/5a861645af9845211a54da3e7a05cbcc774ddf2c))
+
 ## [0.12.26](https://github.com/dachrisch/ai-job-search/compare/v0.12.25...v0.12.26) (2026-12-10)
 
 
