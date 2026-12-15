@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.28](https://github.com/dachrisch/ai-job-search/compare/v0.12.27...v0.12.28) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency redis to v8.2.1 ([#272](https://github.com/dachrisch/ai-job-search/issues/272)) ([911fdbe](https://github.com/dachrisch/ai-job-search/commit/911fdbe8f06003a2845f407cef53bccfb53f5933))
+
 ## [0.12.27](https://github.com/dachrisch/ai-job-search/compare/v0.12.26...v0.12.27) (2026-12-14)
 
 
