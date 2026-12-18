@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.29](https://github.com/dachrisch/ai-job-search/compare/v0.12.28...v0.12.29) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency mongodb-memory-server to v12.1.0 ([#274](https://github.com/dachrisch/ai-job-search/issues/274)) ([70ee96d](https://github.com/dachrisch/ai-job-search/commit/70ee96d250083381891b81ba82a64448ac934492))
+
 ## [0.12.28](https://github.com/dachrisch/ai-job-search/compare/v0.12.27...v0.12.28) (2026-12-15)
 
 
