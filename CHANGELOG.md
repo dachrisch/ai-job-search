@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.30](https://github.com/dachrisch/ai-job-search/compare/v0.12.29...v0.12.30) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update dependency python-dotenv to v1.2.5 ([#276](https://github.com/dachrisch/ai-job-search/issues/276)) ([aff0fe2](https://github.com/dachrisch/ai-job-search/commit/aff0fe231cfbbdbf1b2c557fe62425b48b279f7e))
+
 ## [0.12.29](https://github.com/dachrisch/ai-job-search/compare/v0.12.28...v0.12.29) (2026-12-18)
 
 
