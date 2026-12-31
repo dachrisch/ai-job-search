@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.32](https://github.com/dachrisch/ai-job-search/compare/v0.12.31...v0.12.32) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** replace cheerio with fast-xml-parser in Personio source ([#280](https://github.com/dachrisch/ai-job-search/issues/280)) ([b700d77](https://github.com/dachrisch/ai-job-search/commit/b700d77200a615427e4786c447da7a9b6c70c134))
+
 ## [0.12.31](https://github.com/dachrisch/ai-job-search/compare/v0.12.30...v0.12.31) (2026-12-28)
 
 
