@@ -1,11 +1,50 @@
 // packages/api/src/sources/personio-source.ts
 import axios from 'axios'
-import * as cheerio from 'cheerio'
-import type { Cheerio } from 'cheerio'
+import { XMLParser } from 'fast-xml-parser'
 import { JobQuery, JobSource, SourceJob, SourceResult } from './types.js'
 
 // Personio XML board feed: https://<slug>.jobs.personio.de/xml?language=de
 // Source-slug is passed via PersonioSource constructor or env PERSONIO_SLUG.
+const xmlParser = new XMLParser({
+  ignoreAttributes: true,
+  parseTagValue: false,
+  parseAttributeValue: false,
+  isArray: (name) => name === 'position' || name === 'office',
+})
+
+type XmlNode = string | number | boolean | null | undefined | XmlNode[] | { [key: string]: XmlNode }
+
+function textContent(value: XmlNode): string {
+  if (value == null) return ''
+  if (typeof value === 'string') return value
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value)
+  if (Array.isArray(value)) return value.map(textContent).join('')
+  return Object.entries(value)
+    .filter(([key]) => key !== ':@')
+    .map(([, child]) => textContent(child))
+    .join('')
+}
+
+function firstNode(value: XmlNode): XmlNode {
+  return Array.isArray(value) ? value[0] : value
+}
+
+function findPositions(value: XmlNode): XmlNode[] {
+  if (value == null || typeof value !== 'object') return []
+  if (Array.isArray(value)) return value.flatMap(findPositions)
+
+  const positions: XmlNode[] = []
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'position') {
+      if (Array.isArray(child)) positions.push(...child)
+      else if (child != null) positions.push(child)
+    } else {
+      positions.push(...findPositions(child))
+    }
+  }
+  return positions
+}
+
 export class PersonioSource implements JobSource {
   name = 'personio'
   tier = 3 as const
@@ -32,18 +71,17 @@ export class PersonioSource implements JobSource {
       })
 
       const xml = typeof response.data === 'string' ? response.data : String(response.data)
-      const $ = cheerio.load(xml, { xml: true })
-      const positions = $('position')
+      const positions = findPositions(xmlParser.parse(xml) as XmlNode)
 
-      positions.each((_, el) => {
+      for (const position of positions) {
         try {
-          const job = this.toSourceJob($, el)
+          const job = this.toSourceJob(position)
           if (job) jobs.push(job)
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error)
           errors.push({ message: `personio position: ${message}` })
         }
-      })
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
       errors.push({ message: `personio fetch: ${message}` })
@@ -52,11 +90,13 @@ export class PersonioSource implements JobSource {
     return { source: this.name, jobs, errors }
   }
 
-  private toSourceJob($: any, el: any): SourceJob | null {
-    const id = $(el).find('id').text().trim()
-    const name = $(el).find('name').text().trim()
-    const subcompany = $(el).find('subcompany').text().trim()
-    const office = $(el).children('office').first().text().trim()
+  private toSourceJob(position: XmlNode): SourceJob | null {
+    if (position == null || typeof position !== 'object' || Array.isArray(position)) return null
+
+    const id = textContent(position.id).trim()
+    const name = textContent(position.name).trim()
+    const subcompany = textContent(position.subcompany).trim()
+    const office = textContent(firstNode(position.office)).trim()
 
     if (!id || !name) return null
 
@@ -68,17 +108,20 @@ export class PersonioSource implements JobSource {
     const url = `https://${this.slug}.jobs.personio.de/en/posting/${id}`
     const sourceUrl = `https://${this.slug}.jobs.personio.de/`
 
-    const createdAtEl = $(el).find('createdAt').text().trim()
-    const publishedAt = createdAtEl ? new Date(createdAtEl).toISOString() : undefined
+    const createdAt = textContent(position.createdAt).trim()
+    const publishedAt = createdAt ? new Date(createdAt).toISOString() : undefined
 
-    const descriptionEl = $(el).find('jobDescription').first()
-    const description = descriptionEl.text().trim() || this.describe(title, company, location)
+    const description = textContent(firstNode(position.jobDescription)).trim() || this.describe(title, company, location)
 
-    const additionalOffices = $(el)
-      .find('additionalOffices office')
-      .map((_i: number, o: any) => $(o).text().trim())
-      .get()
-    const remote = additionalOffices.some((o: string) => o.toLowerCase().includes('remote')) ? 'full' : 'unknown'
+    const additionalOfficesNode = firstNode(position.additionalOffices)
+    const additionalOfficeNodes =
+      additionalOfficesNode != null && typeof additionalOfficesNode === 'object' && !Array.isArray(additionalOfficesNode)
+        ? firstNode((additionalOfficesNode as { [key: string]: XmlNode }).office)
+        : undefined
+    const additionalOffices = (Array.isArray(additionalOfficeNodes) ? additionalOfficeNodes : [additionalOfficeNodes])
+      .filter((node): node is XmlNode => node != null)
+      .map((node) => textContent(node).trim())
+    const remote = additionalOffices.some((o) => o.toLowerCase().includes('remote')) ? 'full' : 'unknown'
 
     return {
       title,
